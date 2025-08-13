@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Blog Automotivo</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+    body {
+        font-family: 'Roboto', sans-serif;
+        margin: 0; padding: 0;
+        background: #f0f2f5;
+        color: #222;
+        line-height: 1.6;
+    }
+
+    header {
+        background: #222831;
+        color: white;
+        padding: 15px 0;
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+        margin: 0;
+        font-weight: 700;
+        font-size: 2rem;
+        letter-spacing: 2px;
+    }
+
+    .social-icons {
+        margin-top: 8px;
+    }
+    .social-icons a {
+        text-decoration: none;
+        color: white;
+        margin: 0 10px;
+        font-size: 1.3rem;
+        transition: color 0.3s ease;
+    }
+    .social-icons a:hover {
+        color: #00adb5;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 30px auto;
+        display: flex;
+        gap: 30px;
+        padding: 0 15px;
+    }
+
+    main {
+        flex: 3;
+        animation: fadeInUp 0.6s ease forwards;
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    aside {
+        flex: 1;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        height: fit-content;
+        position: sticky;
+        top: 90px;
+        animation: fadeInUp 0.6s ease forwards;
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    aside h3 {
+        margin-top: 0;
+        border-bottom: 2px solid #00adb5;
+        padding-bottom: 5px;
+        color: #393e46;
+    }
+    aside ul {
+        list-style: none;
+        padding-left: 0;
+    }
+    aside ul li {
+        margin-bottom: 10px;
+    }
+    aside ul li a {
+        color: #222;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.25s ease;
+    }
+    aside ul li a:hover {
+        color: #00adb5;
+    }
+    aside p {
+        color: #555;
+        font-size: 0.95rem;
+    }
+
+    .post {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        margin-bottom: 35px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+    }
+    .post:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .post img {
+        width: 100%;
+        display: block;
+        border-bottom: 3px solid #00adb5;
+    }
+
+    .post-content {
+        padding: 25px 30px;
+    }
+
+    .post h2 {
+        margin-top: 0;
+        font-size: 2rem;
+        color: #222831;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .post h2 a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.3s ease;
+        flex-grow: 1;
+    }
+    .post h2 a:hover {
+        color: #00adb5;
+    }
+
+    .post .data {
+        font-size: 0.85rem;
+        color: #666;
+        margin-bottom: 15px;
+        font-style: italic;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .post .data i {
+        color: #00adb5;
+    }
+
+    .post p {
+        font-size: 1.1rem;
+        color: #444;
+    }
+
+    .btn-leiamais {
+        display: inline-block;
+        margin-top: 15px;
+        background: #00adb5;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: background-color 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0,173,181,0.3);
+    }
+    .btn-leiamais:hover {
+        background: #007f86;
+        box-shadow: 0 6px 12px rgba(0,127,134,0.5);
+    }
+
+    footer {
+        background: #222831;
+        color: white;
+        text-align: center;
+        padding: 20px 10px;
+        margin-top: 50px;
+        font-size: 0.9rem;
+    }
+    footer .social-icons {
+        margin-bottom: 10px;
+    }
+    footer .social-icons a {
+        color: white;
+        margin: 0 12px;
+        font-size: 1.4rem;
+        transition: color 0.3s ease;
+    }
+    footer .social-icons a:hover {
+        color: #00adb5;
+    }
+    footer a {
+        color: #00adb5;
+        text-decoration: none;
+        margin: 0 8px;
+        transition: color 0.3s ease;
+    }
+    footer a:hover {
+        color: #007f86;
+    }
+
+    /* Scroll to top button */
+    #scrollTopBtn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #00adb5;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+        cursor: pointer;
+        box-shadow: 0 4px 8px rgba(0,173,181,0.4);
+        display: none;
+        z-index: 150;
+        transition: background-color 0.3s ease;
+    }
+    #scrollTopBtn:hover {
+        background: #007f86;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+        .container {
+            flex-direction: column;
+        }
+        aside {
+            position: relative;
+            top: 0;
+            margin-bottom: 30px;
+        }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        font-size: 16px;
+      }
+      header h1 {
+        font-size: 1.5rem;
+      }
+      .container {
+        padding: 10px;
+      }
+      main, aside {
+        width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 15px;
+      }
+      aside {
+        position: relative;
+        top: 0;
+        margin-bottom: 20px;
+      }
+      .post-content p {
+        font-size: 1rem;
+      }
+    }
+</style>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+
+<header>
+    <h1>🚗 Blog Automotivo</h1>
+    <div class="social-icons">
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+    </div>
+</header>
+
+<div class="container">
+    <main>
+        {% for post in posts %}
+        <article class="post">
+            {% if post.imagem %}
+                <img src="{{ post.imagem.url }}" alt="{{ post.titulo }}">
+            {% endif %}
+            <div class="post-content">
+                <h2>
+                  <a href="{% url 'detalhe_post' post.id %}">{{ post.titulo }}</a>
+                </h2>
+                <p class="data"><i class="fas fa-calendar-alt"></i> {{ post.data_publicacao|date:"d/m/Y H:i" }}</p>
+                <p>{{ post.conteudo|truncatewords:40 }}</p>
+                <a href="{% url 'detalhe_post' post.id %}" class="btn-leiamais">Leia Mais</a>
+            </div>
+        </article>
+        {% empty %}
+            <p>Nenhuma postagem disponível.</p>
+        {% endfor %}
+    </main>
+
+    <aside>
+        <section>
+            <h3>Sobre o Blog</h3>
+            <p>O Blog Automotivo traz as últimas notícias e análises sobre o mundo dos carros no Brasil, com foco em lançamentos, tendências e tecnologia.</p>
+        </section>
+
+        <section style="margin-top: 30px;">
+            <h3>Posts Recentes</h3>
+            <ul>
+                {% for post in posts|slice:":5" %}
+                <li><a href="{% url 'detalhe_post' post.id %}">{{ post.titulo }}</a></li>
+                {% endfor %}
+            </ul>
+        </section>
+    </aside>
+</div>
+
+<footer>
+    <div class="social-icons">
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+    </div>
+    <div>
+        <a href="#">Política de Privacidade</a> | 
+        <a href="#">Termos de Uso</a> | 
+        <a href="#">Contato</a>
+    </div>
+    <small>© {{ now|date:"Y" }} Blog Automotivo - Feito com Django 🚀</small>
+</footer>
+
+<button id="scrollTopBtn" title="Voltar ao topo">&#8679;</button>
+
+<script>
+  // Mostrar botão scroll-top quando rolar 100px para baixo
+  const scrollBtn = document.getElementById('scrollTopBtn');
+  window.onscroll = () => {
+    if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+      scrollBtn.style.display = "block";
+    } else {
+      scrollBtn.style.display = "none";
+    }
+  };
+
+  scrollBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
